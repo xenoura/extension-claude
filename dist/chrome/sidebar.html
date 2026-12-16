@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Companion</title>
+    <link rel="stylesheet" href="sidebar.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">T</div>
+      <div class="brand-copy">
+        <h1>Tab Companion</h1>
+        <p>Private by default. You choose what to share.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="connection" aria-labelledby="connection-title">
+        <h2 id="connection-title">Connect</h2>
+        <label for="api-url">OpenAI-compatible API base URL</label>
+        <input id="api-url" type="url" autocomplete="url" value="https://api.openai.com/v1" placeholder="https://provider.example/v1">
+        <p class="status">For Gemini, use https://generativelanguage.googleapis.com/v1beta/openai/</p>
+        <label for="api-key">Provider API key</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="Paste your provider key">
+        <div class="connect-row">
+          <label class="model-label" for="model">Model</label>
+          <input id="model" value="gpt-4o-mini" autocomplete="off">
+          <button id="connect" class="quiet-button" type="button">Use key</button>
+        </div>
+        <p class="status">Use the exact model ID supported by your provider. The default is for OpenAI.</p>
+        <p id="connection-status" class="status" role="status">Use an OpenAI-compatible endpoint. Clicking Use key requests permission for that host and verifies the key. The key is not saved.</p>
+      </section>
+
+      <section class="share" aria-labelledby="share-title">
+        <div class="section-heading">
+          <h2 id="share-title">Share context</h2>
+          <span class="optional">Optional</span>
+        </div>
+        <button id="allow-tab" class="outline-button allow-tab-button" type="button">Allow current tab</button>
+        <p class="status">To capture a screenshot, open this sidebar by clicking the Tab Companion toolbar icon while the webpage is active.</p>
+        <div class="share-actions">
+          <button id="read-tab" class="outline-button" type="button">Read page text</button>
+          <button id="capture-tab" class="outline-button" type="button">Capture &amp; send</button>
+        </div>
+        <textarea id="page-context" rows="4" placeholder="Page text you choose to share will appear here. Review or edit it before sending."></textarea>
+        <div id="image-preview-wrap" class="image-preview-wrap" hidden>
+          <img id="image-preview" alt="Redacted preview of the visible tab">
+          <button id="remove-image" class="text-button" type="button">Remove screenshot</button>
+        </div>
+        <p class="privacy-note">Clicking Capture &amp; send immediately sends the screenshot and any selected page text to your provider. Form fields are covered, but review the page first because automatic masking may miss sensitive text. Browser passwords and history are never read.</p>
+      </section>
+
+      <section class="diagnostics" aria-labelledby="diagnostics-title">
+        <label class="diagnostics-toggle" for="diagnostics-enabled">
+          <input id="diagnostics-enabled" type="checkbox">
+          <span id="diagnostics-title">Enable diagnostic logs</span>
+        </label>
+        <div id="diagnostics-panel" hidden>
+          <p class="privacy-note">Logs stay in memory until this panel closes. They include permission results and errors, but not API keys, chat text, page text, or screenshots. Site origins may appear.</p>
+          <textarea id="diagnostics-output" rows="7" readonly aria-label="Diagnostic log output" placeholder="Enable logs, then retry the action that failed."></textarea>
+          <div class="diagnostics-actions">
+            <button id="download-diagnostics" class="outline-button" type="button">Download logs</button>
+            <button id="clear-diagnostics" class="outline-button" type="button">Clear logs</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="conversation" aria-label="Conversation">
+        <div id="messages" class="messages" aria-live="polite">
+          <p class="empty-state">Ask a question, or share page context above when it helps.</p>
+        </div>
+      </section>
+
+      <form id="chat-form" class="composer">
+        <label class="visually-hidden" for="prompt">Your message</label>
+        <textarea id="prompt" rows="3" placeholder="Write a message..." required></textarea>
+        <div class="composer-footer">
+          <span>Your message and selected context go to the configured provider.</span>
+          <button id="send" class="send-button" type="submit" aria-label="Send message">
+            <span>Send</span><span aria-hidden="true">&#8593;</span>
+          </button>
+        </div>
+      </form>
+    </main>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

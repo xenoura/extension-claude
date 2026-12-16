@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Companion",
+  "version": "0.1.0",
+  "description": "A user-controlled AI assistant for the tab you choose to share.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-companion@example.org",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": ["activeTab", "scripting"],
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Tab Companion"
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "sidebar_action": {
+    "default_title": "Tab Companion",
+    "default_panel": "sidebar.html"
+  }
+}

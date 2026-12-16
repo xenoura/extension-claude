@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Companion",
+  "version": "0.1.0",
+  "description": "A user-controlled AI assistant for the tab you choose to share.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "optional_permissions": ["tabs"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Open Tab Companion"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  }
+}
