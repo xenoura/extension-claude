@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tab Companion</title>
-    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="popup.css">
   </head>
   <body>
     <header class="topbar">
@@ -38,11 +38,13 @@
           <span class="optional">Optional</span>
         </div>
         <button id="allow-tab" class="outline-button allow-tab-button" type="button">Allow current tab</button>
-        <p class="status">To capture a screenshot, open this sidebar by clicking the Tab Companion toolbar icon while the webpage is active.</p>
+        <p class="status">Click the toolbar icon while a webpage is active to open this popup and enable screenshots.</p>
         <div class="share-actions">
           <button id="read-tab" class="outline-button" type="button">Read page text</button>
           <button id="capture-tab" class="outline-button" type="button">Capture &amp; send</button>
         </div>
+        <button id="save-screenshot" class="outline-button save-screenshot-button" type="button">Save screenshot</button>
+        <p class="privacy-note">Shortcut: Alt+Shift+S. Screenshots download as-is; form fields are not masked.</p>
         <textarea id="page-context" rows="4" placeholder="Page text you choose to share will appear here. Review or edit it before sending."></textarea>
         <div id="image-preview-wrap" class="image-preview-wrap" hidden>
           <img id="image-preview" alt="Redacted preview of the visible tab">
@@ -83,6 +85,6 @@
         </div>
       </form>
     </main>
-    <script src="sidebar.js"></script>
+    <script src="popup.js"></script>
   </body>
 </html>

@@ -16,7 +16,10 @@
 
 body {
   margin: 0;
+  width: 380px;
   min-width: 290px;
+  max-height: 600px;
+  overflow-y: auto;
   background: #f7f8f5;
   font-size: 13px;
 }
@@ -79,6 +82,7 @@ input:focus, textarea:focus { border-color: #4a9678; box-shadow: 0 0 0 2px #4a96
 .section-heading { display: flex; align-items: center; justify-content: space-between; }
 .optional { color: var(--muted); font-size: 10px; }
 .share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 8px; }
+.save-screenshot-button { width: 100%; }
 .allow-tab-button { width: 100%; margin-top: 10px; }
 .outline-button { min-height: 34px; padding: 6px; border: 1px solid #cbd8d0; border-radius: 5px; background: transparent; color: var(--green-dark); font-size: 11px; font-weight: 650; }
 .outline-button:hover { background: #edf3ee; }

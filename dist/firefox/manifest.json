@@ -9,17 +9,22 @@
       "strict_min_version": "128.0"
     }
   },
-  "permissions": ["activeTab", "scripting"],
+  "permissions": ["activeTab", "scripting", "downloads"],
   "optional_permissions": ["tabs"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "action": {
-    "default_title": "Tab Companion"
+    "default_title": "Tab Companion",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "save-screenshot": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save a screenshot of the current tab"
+    }
   },
   "background": {
     "scripts": ["background.js"]
-  },
-  "sidebar_action": {
-    "default_title": "Tab Companion",
-    "default_panel": "sidebar.html"
   }
 }

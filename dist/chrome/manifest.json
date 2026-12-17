@@ -4,16 +4,22 @@
   "version": "0.1.0",
   "description": "A user-controlled AI assistant for the tab you choose to share.",
   "minimum_chrome_version": "116",
-  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "permissions": ["activeTab", "scripting", "downloads"],
   "optional_permissions": ["tabs"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "action": {
-    "default_title": "Open Tab Companion"
+    "default_title": "Open Tab Companion",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "save-screenshot": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Save a screenshot of the current tab"
+    }
   },
   "background": {
     "service_worker": "background.js"
-  },
-  "side_panel": {
-    "default_path": "sidebar.html"
   }
 }

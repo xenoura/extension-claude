@@ -27,6 +27,7 @@ apiKeyInput.addEventListener('input', clearConnection);
 
 document.querySelector('#read-tab').addEventListener('click', readActiveTab);
 document.querySelector('#capture-tab').addEventListener('click', captureActiveTab);
+document.querySelector('#save-screenshot').addEventListener('click', saveScreenshot);
 document.querySelector('#allow-tab').addEventListener('click', allowActiveTab);
 document.querySelector('#remove-image').addEventListener('click', clearScreenshot);
 document.querySelector('#chat-form').addEventListener('submit', sendMessage);
@@ -321,6 +322,21 @@ async function captureActiveTab() {
     setStatus(message, true);
   } finally {
     setShareButtonsDisabled(false);
+  }
+}
+
+async function saveScreenshot() {
+  const button = document.querySelector('#save-screenshot');
+  button.disabled = true;
+  try {
+    const result = await extensionApi.runtime.sendMessage({ type: 'save-visible-screenshot' });
+    if (!result?.ok) throw new Error(result?.error || 'Screenshot download failed.');
+    setStatus('Screenshot download started.');
+  } catch (error) {
+    const message = error.message || 'Could not save this tab. Open a regular webpage and try again.';
+    setStatus(message, true);
+  } finally {
+    button.disabled = false;
   }
 }
 
